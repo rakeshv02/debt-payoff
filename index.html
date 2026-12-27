@@ -60,33 +60,53 @@ input:focus,select:focus,textarea:focus{border-color:#818cf8!important}
     }
     </script>
       <meta name="robots" content="noindex, follow">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7039091592734005" crossorigin="anonymous"></script>
+<style id="tabutility-manual-ad-style">
+  .tabutility-manual-ad{box-sizing:border-box;position:static;width:calc(100% - 32px);max-width:860px;min-height:300px;margin:32px auto;padding:12px 0 16px;border-top:1px solid #94a3b844;border-bottom:1px solid #94a3b844;text-align:center;clear:both}
+  .tabutility-manual-ad-label{display:block;margin:0 0 12px;font:12px/1.5 system-ui,sans-serif;letter-spacing:.04em;opacity:.75}
+</style>
+<style id="tabutility-top-ad-style">
+  .tabutility-top-ad{box-sizing:border-box;position:static;width:calc(100% - 32px);max-width:860px;min-height:200px;margin:24px auto 32px;padding:8px 0 12px;border-bottom:1px solid #94a3b844;text-align:center;clear:both}
+  .tabutility-top-ad .adsbygoogle{display:block;width:100%;height:150px}
+  .tabutility-top-ad .tabutility-manual-ad-label{margin-bottom:8px}
+</style>
+<!-- REVIEWED TWENTY ADS -->
 </head>
 <body style="margin:0;background:#f8faff;font-family:'Segoe UI',Arial,sans-serif">
 <div id="root"></div>
+<!-- TABUTILITY MANUAL AD START -->
+<aside id="tabutility-manual-ad" class="tabutility-manual-ad" aria-label="Advertisement">
+  <span class="tabutility-manual-ad-label">Advertisement</span>
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-7039091592734005"
+       data-ad-slot="1870807131"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+</aside>
+<script>
+  (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+<!-- TABUTILITY MANUAL AD END -->
+<section id="tabutility-method-note" style="max-width:640px;margin:20px auto;padding:14px 18px;box-sizing:border-box;background:#f1f5f9;color:#1a1a2e;border:1px solid #cbd5e1;border-radius:10px;font:14px/1.6 system-ui,sans-serif"><h2 style="font-size:15px;margin:0 0 6px;color:#1a1a2e">How to read these results</h2><p style="margin:0;color:#334155">Keeps your total monthly payment the same until every debt is cleared. Real minimum payments, fees and rates can change. Estimates only, not personal advice. Reviewed December 2026.</p></section>
+
 <script type="text/babel">
 //<![CDATA[
 const { useState } = React;
 
-function simulatePayoff(debts, extraPayment, strategy) {
-  let ds = debts.map((d,i) => ({ ...d, balance: Number(d.balance), rate: Number(d.rate)/100/12, min: Number(d.min), id:i }));
-  if (strategy === 'avalanche') ds.sort((a,b) => b.rate - a.rate);
-  else ds.sort((a,b) => a.balance - b.balance);
-
+function simulatePayoff(debts, extra, strategy) {
+  const ds = debts.map(d => ({balance: Number(d.balance), rate: Number(d.rate) / 1200, min: Number(d.min)}));
+  ds.sort((a, b) => strategy === 'avalanche' ? b.rate - a.rate : a.balance - b.balance);
+  const budget = ds.reduce((s, d) => s + d.min, 0) + Math.max(0, Number(extra) || 0);
   let totalInterest = 0, months = 0;
-  while (ds.some(d => d.balance > 0) && months < 600) {
+  while (ds.some(d => d.balance > 0.005) && months < 600) {
     months++;
-    let extra = extraPayment;
-    for (let d of ds) {
-      if (d.balance <= 0) continue;
-      const interest = d.balance * d.rate;
-      totalInterest += interest;
-      d.balance = d.balance + interest - d.min;
-      if (d.balance < 0) { extra += Math.abs(d.balance); d.balance = 0; }
-    }
-    const first = ds.find(d => d.balance > 0);
-    if (first) { first.balance = Math.max(0, first.balance - extra); }
+    for (const d of ds) if (d.balance > 0) { const i = d.balance * d.rate; totalInterest += i; d.balance += i; }
+    let left = budget;
+    for (const d of ds) { const p = Math.min(d.min, d.balance, left); d.balance -= p; left -= p; }
+    for (const d of ds) { const p = Math.min(d.balance, left); d.balance -= p; left -= p; }
   }
-  return { months, totalInterest };
+  return ds.some(d => d.balance > 0.005) ? null : {months, totalInterest};
 }
 
 function fmt(n) { return '$' + Math.round(n).toLocaleString(); }
@@ -118,6 +138,24 @@ function App() {
         <span style={{color:'#fff',fontWeight:700,fontSize:15}}>⚡ Tabutility</span>
         <a href="https://tabutility.com" style={{color:'#a5b4fc',textDecoration:'none',fontSize:14}}>← All Tools</a>
       </nav>
+{/* TABUTILITY TOP AD START */}
+<aside id="tabutility-top-ad" className="tabutility-top-ad" aria-label="Advertisement">
+  <span className="tabutility-manual-ad-label">Advertisement</span>
+  <ins className="adsbygoogle" style={{display:'block',width:'100%',height:150}}
+       data-ad-client="ca-pub-7039091592734005" data-ad-slot="1870807131"
+       data-ad-format="horizontal" data-full-width-responsive="true"
+       ref={node => {
+         if (!node || node.dataset.manualAdQueued) return;
+         node.dataset.manualAdQueued = 'true';
+         setTimeout(() => {
+           if (!node.isConnected || node.hasAttribute('data-adsbygoogle-status')) return;
+           try { (window.adsbygoogle = window.adsbygoogle || []).push({}); }
+           catch (error) { console.warn('Top advertisement could not initialize', error); }
+         }, 0);
+       }} />
+</aside>
+{/* TABUTILITY TOP AD END */}
+
       <div style={{background:'linear-gradient(135deg,#7c3aed,#5b21b6)',padding:'28px 20px',textAlign:'center',color:'#fff'}}>
         <div style={{fontSize:36,marginBottom:8}}>💳</div>
         <h1 style={{margin:'0 0 6px',fontSize:22,fontWeight:900}}>Debt Payoff Calculator</h1>
@@ -156,6 +194,7 @@ function App() {
           </div>
         </div>
 
+        {(!av || !sn) && <p role="alert">These payments do not clear the debts within 50 years. Check each balance and minimum, or increase the monthly payment.</p>}
         {av && sn && (
           <>
             <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:12,marginBottom:16}}>
@@ -260,7 +299,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(<App />);
 </div>
 <footer style="background:#1a1a2e;margin-top:48px;padding:28px 24px;text-align:center;font-family:'Segoe UI',system-ui,Arial,sans-serif;font-size:13px;color:#94a3b8;line-height:1.8">
 <div style="font-weight:700;color:#fff;font-size:15px">⚡ Tabutility</div>
-<div>Free, private, browser-based tools. No sign-up, no tracking.</div>
+<div>Free, browser-based tools. No sign-up. Advertising and analytics are explained in our privacy policy.</div>
 <div style="margin-top:6px"><a href="https://tabutility.com" style="color:#818cf8;font-weight:600;text-decoration:none">All Tools</a> · <a href="https://tabutility.com/blog/" style="color:#94a3b8;text-decoration:none">Blog</a> · <a href="https://tabutility.com/about/" style="color:#94a3b8;text-decoration:none">About</a> · <a href="https://tabutility.com/privacy-policy/" style="color:#94a3b8;text-decoration:none">Privacy</a> · <a href="https://tabutility.com/contact/" style="color:#94a3b8;text-decoration:none">Contact</a></div>
 <div style="margin-top:6px;color:#64748b">© 2026 Tabutility</div>
 
@@ -272,14 +311,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(<App />);
       <p style="margin-bottom:16px;color:#cbd5e1;">The Avalanche method targets the highest-interest debt first, minimising total interest paid and paying off debt fastest in mathematical terms. The Snowball method targets the smallest balance first, providing psychological 'wins' that keep you motivated. Research shows the Snowball method often works better in practice because motivation matters as much as mathematics.</p>
 
       <div style="background:#0f172a;border:1px solid #334155;border-radius:12px;padding:28px;margin:32px 0;">
-        <h3 style="font-size:1.2rem;font-weight:600;color:#f1f5f9;margin-bottom:16px;">📊 Worked Example</h3>
-        <p style="color:#94a3b8;margin:0 0 12px;">Three debts: Credit card $4,000 @ 22%, Car loan $8,000 @ 6%, Personal loan $3,000 @ 15%. Extra $300/month available.</p>
-        <ul style="list-style:none;padding:0;margin:0;color:#cbd5e1;">
-          <li style="padding:6px 0;border-bottom:1px solid #1e293b;">Avalanche payoff: <strong style="color:#34d399;">38 months, $2,890 interest</strong></li>
-          <li style="padding:6px 0;border-bottom:1px solid #1e293b;">Snowball payoff: <strong style="color:#f1f5f9;">40 months, $3,220 interest</strong></li>
-          <li style="padding:6px 0;border-bottom:1px solid #1e293b;">Avalanche saves: <strong style="color:#34d399;">$330 and 2 months</strong></li>
-          <li style="padding:6px 0;">Both clear all debt faster than minimum payments only (72+ months)</li>
-        </ul>
+        <h3 style="font-size:1.2rem;font-weight:600;color:#f1f5f9;margin-bottom:16px;">📊 Worked Example</h3><p style="color:#cbd5e1;line-height:1.7">$4,000 at 22% (minimum $80), $8,000 at 6% (minimum $160) and $3,000 at 15% (minimum $75), with $300 extra and freed-up minimums rolled onto the next debt: avalanche takes 28 months with about $1,775 interest; snowball takes 28 months with about $1,967.</p>
       </div>
 
       <h3 style="font-size:1.4rem;font-weight:600;color:#f1f5f9;margin:32px 0 16px;">Common Use Cases</h3>
